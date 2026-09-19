@@ -3,11 +3,16 @@ package com.CTA.UNLP.demo.modelo.Bateria;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 
 import java.util.Date;
 
 @Entity
-@Data
+@Getter
+@Setter
+@RequiredArgsConstructor
 public  class MagnitudFisica {
 
     @Id

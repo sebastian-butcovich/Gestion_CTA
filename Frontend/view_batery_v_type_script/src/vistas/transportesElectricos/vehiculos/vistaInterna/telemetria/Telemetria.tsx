@@ -1,6 +1,6 @@
 import { GlowingLineChart } from "@/components/ui/glowing-line";
 import "./telemetria.scss"
-import { LineChartMio } from "./graficos/LineChartMio"
+import { LineChartMio } from "../../../../../component/graficos/LineChartMio"
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import type { Filtro } from "@/util/peticiones/peticionesMagnitud";
@@ -127,7 +127,7 @@ export function Telemetria() {
   return (<div className="contenedor" >
     <div className="contenedor-interno">
       <h1 className="titulo">Telemetria del automóvil</h1>
-      <Switch checked={ejes} onChange={(checked) => setEjes(checked)} />
+      <Switch checked={ejes} onChange={(checked) => setEjes(checked)} texto="Gráfico con ejes"  />
     </div>
     <div className="contenedor-grafico">
       <div className="p-6 bg-slate-950 rounded-xl border border-slate-800 space-y-4 w-full h-auto contenedor-grafico-carga-descarga-uno">

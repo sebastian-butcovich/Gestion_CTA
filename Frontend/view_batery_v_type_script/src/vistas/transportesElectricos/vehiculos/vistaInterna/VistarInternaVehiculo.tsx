@@ -3,6 +3,7 @@ import "../vehiculos.scss"
 import imgTelemetria from "../../../../assets/telemetria.webp"
 import imgPartes from "../../../../assets/partes.png"
 import imgConfiguracion from "../../../../assets/configuracion.webp"
+import imgCiclos from "../../../../assets/ciclos_bateria_2.jpeg"
 import { useEffect, useState } from "react"
 import { useLocation } from "react-router-dom"
 export function VistaInternaVehiculo(){
@@ -19,6 +20,7 @@ export function VistaInternaVehiculo(){
         <h1>Vista Interna Vehículo</h1>
         <div className="vehiculos">
             <TarjetaVehiculo nombre="Telemetria" foto={imgTelemetria} destino="/telemetria" ubicacion="" id={id}/>
+            <TarjetaVehiculo nombre="Ciclos de descarga/carga" foto={imgCiclos} ubicacion="" destino="/ciclos" id={id}/>
             <TarjetaVehiculo nombre="Partes" foto={imgPartes} ubicacion="" destino="/partes" id={id}/>
             <TarjetaVehiculo nombre="Configuracion" foto={imgConfiguracion} ubicacion="" destino="/configuracion" id={id}/>
         </div>

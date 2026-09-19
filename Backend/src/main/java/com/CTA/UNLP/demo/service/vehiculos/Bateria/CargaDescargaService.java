@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -56,6 +57,24 @@ public class CargaDescargaService {
                 cd.descarga() < 0.0);
     }
     public ResponseEntity<List<CargaDescargaIn>> obtenerCargasDescargas(Long idBateria){
-        return null;
+        List<CargaDescarga> cargaDescargas = cargaDescargaRepository.findAllByBateriaId(idBateria);
+        if(cargaDescargas.isEmpty()){
+            return ResponseEntity.notFound().build();
+        }
+        List<CargaDescargaIn> cargaDescargasIn = new ArrayList<>();
+        for(CargaDescarga cd : cargaDescargas){
+            cargaDescargasIn.add(new CargaDescargaIn(cd.getId(),
+                    cd.getFechaEntrada(),
+                    cd.getFechaInicioDescarga(),
+                    cd.getFechaFinDescarga(),
+                    cd.getDescarga(),
+                    cd.getFechaInicioCarga(),
+                    cd.getFechaFinCarga(),
+                    cd.getCarga(),
+                    cd.getDiferenciaDesarga(),
+                    cd.getDiferenciaCarga(),
+                    cd.getBateria().getId()));
+        }
+        return ResponseEntity.ok(cargaDescargasIn);
     }
 }

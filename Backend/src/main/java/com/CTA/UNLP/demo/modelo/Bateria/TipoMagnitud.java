@@ -1,12 +1,12 @@
 package com.CTA.UNLP.demo.modelo.Bateria;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Entity
-@Data
-@NoArgsConstructor
+@Getter
+@Setter
+@RequiredArgsConstructor
 public class TipoMagnitud {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

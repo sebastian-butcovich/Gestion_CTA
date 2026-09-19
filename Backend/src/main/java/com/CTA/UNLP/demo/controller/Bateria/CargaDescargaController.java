@@ -19,7 +19,7 @@ public class CargaDescargaController {
         return cargaDescargaService.agregarCargaDescarga(cd);
     }
     @GetMapping
-    public ResponseEntity<List<CargaDescargaIn>> obtenerCargasDescargas(Long idBateria){
+    public ResponseEntity<List<CargaDescargaIn>> obtenerCargasDescargas(@RequestParam("idBateria") Long idBateria){
         return cargaDescargaService.obtenerCargasDescargas(idBateria);
     }
 }

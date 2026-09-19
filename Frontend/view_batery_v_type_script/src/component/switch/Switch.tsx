@@ -6,9 +6,10 @@ interface SwitchProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
   disabled?: boolean;
+  texto?: string;
 }
 
-export const Switch: React.FC<SwitchProps> = ({ checked, onChange, disabled = false}) => {
+export const Switch: React.FC<SwitchProps> = ({ checked, onChange, disabled = false, texto="Switch"}) => {
   
   // 2. Manejador del cambio de estado del checkbox
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -18,7 +19,7 @@ export const Switch: React.FC<SwitchProps> = ({ checked, onChange, disabled = fa
 
   return (
     <div className="switch-wrapper">
-      <label>Gráfico con ejes</label>
+      <label>{texto}</label>
       <label className={`switch-container ${disabled ? 'disabled' : ''}`}>
       <input
         type="checkbox"

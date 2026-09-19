@@ -10,6 +10,7 @@ import { Telemetria } from "./vistas/transportesElectricos/vehiculos/vistaIntern
 import { Partes } from "./vistas/transportesElectricos/vehiculos/vistaInterna/partes/Partes";
 import Proyectos from "./vistas/gerencia/proyectos/Proyectos";
 import Configuracion from "./vistas/transportesElectricos/vehiculos/vistaInterna/configuracion/Configuracion";
+import {DescargaCarga} from "./vistas/transportesElectricos/vehiculos/vistaInterna/descargaCarga/DescargaCarga"
 const rutas = createBrowserRouter([
   {
     path: "/",
@@ -38,6 +39,10 @@ const rutas = createBrowserRouter([
       {
         path: "configuracion",
         element: <Configuracion />
+      },
+      {
+        path:"ciclos",
+        element:<DescargaCarga/>
       }
     ],
   },

@@ -47,21 +47,9 @@ public class MagnitudFisicaService {
                 Bateria b = new Bateria();
                 b.setNombre("PENDIENTE_CONFIGURACION");
                 b.setNumero_celdas(-1);
-                b.setMagnitudes(new ArrayList<MagnitudFisica>());
-                for(MagnitudFisicaRequest i:magnitudFisicaRequest) {
-                    MagnitudFisica m = new MagnitudFisica();
-                    //Esto se tiene que modificar, se tiene que poder determinar el tipo de magnitud
-                    //Si no está cargado cargarlo y si está asignarselo como referencia.
-                    TipoMagnitud t = buscarTipoMagnitud(i.tipo().getTipo());
-                    m.setMagnitud(t);
-                    m.setValor(i.valor());
-                    m.setFecha(i.fecha());
-                    m.setBateria(b);
-                    magnitudFisicaRepository.save(m);
-                    b.getMagnitudes().add(m);
-                }
                 v.setBateria(b);
                 vehiculoRepository.save(v);
+                procesarInsertarMagnitudes(magnitudFisicaRequest,b);
                 return b.getId();
             }else{
                 Long idBateria = magnitudFisicaRequest.getFirst().idBateria();
@@ -70,21 +58,22 @@ public class MagnitudFisicaService {
                     System.out.println("Entraste acá");
                     return (long)-2;
                 }
-                for(MagnitudFisicaRequest i:magnitudFisicaRequest) {
-                    MagnitudFisica m = new MagnitudFisica();
-                    m.setBateria(b);
-                    m.setFecha(i.fecha());
-                    m.setValor(i.valor());
-                    //Esto se tiene que modificar, se tiene que poder determinar el tipo de magnitud
-                    //Si no está cargado cargarlo y si está asignarselo como referencia.
-                    TipoMagnitud t = buscarTipoMagnitud(i.tipo().getTipo());
-                    m.setMagnitud(t);
-                    magnitudFisicaRepository.save(m);
-                   b.getMagnitudes().add(m);
-                }
-                bateriaRepository.save(b);
+                procesarInsertarMagnitudes(magnitudFisicaRequest,b);
                 return b.getId();
             }
+    }
+    private void procesarInsertarMagnitudes(List<MagnitudFisicaRequest> magnitudFisicaRequest, Bateria b){
+        for(MagnitudFisicaRequest i:magnitudFisicaRequest) {
+            MagnitudFisica m = new MagnitudFisica();
+            m.setBateria(b);
+            m.setFecha(i.fecha());
+            m.setValor(i.valor());
+            //Esto se tiene que modificar, se tiene que poder determinar el tipo de magnitud
+            //Si no está cargado cargarlo y si está asignarselo como referencia.
+            TipoMagnitud t = buscarTipoMagnitud(i.tipo().getTipo());
+            m.setMagnitud(t);
+            magnitudFisicaRepository.save(m);
+        }
     }
 public ResponseEntity<ListMagnitudFisicas> obtenerMagnitudes(Long idBateria){
     Optional<Bateria> b = bateriaRepository.findById(idBateria);

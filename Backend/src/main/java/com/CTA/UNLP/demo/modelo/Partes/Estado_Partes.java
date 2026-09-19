@@ -1,16 +1,16 @@
 package com.CTA.UNLP.demo.modelo.Partes;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 
 import java.util.Date;
 
 @Entity
-@Data
+@Getter
+@Setter
 @RequiredArgsConstructor
 public class Estado_Partes {
     public enum Estado{
@@ -24,4 +24,6 @@ public class Estado_Partes {
     private Estado estado;
     private String descripcion;
     private Date fecha;
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private Partes partes;
 }
