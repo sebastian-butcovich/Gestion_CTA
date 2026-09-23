@@ -118,6 +118,7 @@ export function Telemetria() {
         console.log("Se obtiene la telemetría sin filtro")
         obtenerDatos();
       } else {
+        console.log("siempre estoy aca")
         console.log("Se obtiene la telemetría con filtro")
         obtenerDatosFiltrados();
       }
@@ -137,21 +138,23 @@ export function Telemetria() {
             <p className="text-xs text-slate-400">Magnitudes - Historial</p>
           </div>
           {/* Botonera de Rangos de Tiempo */}
-          <div className="contendor_botones_completo">
-            <button className="boton_desplazamiento"> &lt;</button>
-            <div className="flex justify-between bg-slate-900 p-1 rounded-lg border border-slate-800 text-xs w-120 mt-2">
+            <div className="flex justify-between bg-slate-900 p-1 rounded-lg border border-slate-800 text-xs w-160 mt-2">
               {[
+                { label: "<", value:"Atras"},
                 { label: "1 Hora", value: "1h" },
                 { label: "24 Horas", value: "24h" },
                 { label: "7 Días", value: "7d" },
                 { label: "Mes actual", value: "Mes" },
-                { label: "Personalizado", value: "Personalizado" }
+                { label: "Personalizado", value: "Personalizado" },
+                { label: ">", value:"Adelante"}
               ].map((item) => (
                 <button
                   key={item.value}
                   onClick={async () => {
-                    if (timeRange === item.value) {
+                    if (timeRange === item.value && timeRange !="Adelante" && timeRange != "Atras") {
                       setTimeRange("")
+                      localStorage.removeItem("horaInicio")
+                      localStorage.removeItem("seFiltro")
                       console.log("timeRange", timeRange)
                       setFiltro({
                         minutos: 0.0,
@@ -263,8 +266,48 @@ export function Telemetria() {
                         }
                         break;
                       }
+                      case "Atras":{
+                        filtro.tipo = "Atras"
+                        if(localStorage.getItem("seFiltro") == null ||localStorage.getItem("seFiltro")!="1"){
+                          localStorage.setItem("seFiltro","1");
+                          filtro.hInicio =  fechaHora.getHours()-1;
+                          filtro.hFin =  fechaHora.getHours();
+                          localStorage.setItem("horaInicio",filtro.hInicio.toString());
+                        }else{
+                          filtro.hFin = parseInt(localStorage.getItem("horaInicio")!!,10)
+                          filtro.hInicio = parseInt(localStorage.getItem("horaInicio")!!,10)-1;
+                          localStorage.setItem("horaInicio",filtro.hInicio.toString());
+                        }
+                        //GetDate() -> Te devuelve el día del mes, no getDay(), ese devuelve el día de la semana siendo 0 domingo 6 sabado
+                        filtro.diaInicio = filtro.diaFin = fechaHora.getDate()
+                        //getMonth() -> Te devuelve el mes anterior al que se está actualmente.
+                        filtro.mesInicio = filtro.mesFin = fechaHora.getMonth() + 1
+                        filtro.anioInicio = filtro.anioFin = fechaHora.getFullYear()
+                        break;
+                      }
+                      case "Adelante":{
+                        filtro.tipo = "Adelante"
+                        if(localStorage.getItem("seFiltro") == null ||localStorage.getItem("seFiltro")!="1"){
+                          localStorage.setItem("seFiltro","1");
+                          filtro.hInicio =  fechaHora.getHours();
+                          filtro.hFin =  fechaHora.getHours()+1;
+                          localStorage.setItem("horaInicio",filtro.hInicio.toString());
+                        }else{
+                          filtro.hFin = parseInt(localStorage.getItem("horaInicio")!!,10)+2
+                          filtro.hInicio = parseInt(localStorage.getItem("horaInicio")!!,10)+1;
+                          localStorage.setItem("horaInicio",filtro.hInicio.toString());
+                        }
+                        //GetDate() -> Te devuelve el día del mes, no getDay(), ese devuelve el día de la semana siendo 0 domingo 6 sabado
+                        filtro.diaInicio = filtro.diaFin = fechaHora.getDate()
+                        //getMonth() -> Te devuelve el mes anterior al que se está actualmente.
+                        filtro.mesInicio = filtro.mesFin = fechaHora.getMonth() + 1
+                        filtro.anioInicio = filtro.anioFin = fechaHora.getFullYear()
+                        break;
+                      }
                       case "": {
                         console.log("Se quita el filtro temporal")
+                        localStorage.removeItem("horaInicio")
+                        localStorage.removeItem("seFiltro")
                         setFiltro({
                           minutos: 0.0,
                           hInicio: 0.0,
@@ -292,8 +335,6 @@ export function Telemetria() {
 
               ))}
             </div>
-            <button className="boton_desplazamiento"> &gt;</button>
-          </div>
           {timeRange === "Personalizado" && (
             <div className="flex flex-wrap mt-5 items-center gap-4 bg-slate-900 p-4 rounded-lg border border-slate-800 text-xs text-white animation-fadeIn">
 

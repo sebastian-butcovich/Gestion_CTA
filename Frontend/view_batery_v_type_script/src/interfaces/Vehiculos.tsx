@@ -17,3 +17,10 @@ export interface Bateria{
     nombre:string
     numero_celdas:number
 }
+export interface VistaInterna{
+    nombre:string,
+    foto:string,
+    destino:string,
+    ubicacion:string,
+    id:number
+}

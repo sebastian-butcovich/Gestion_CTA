@@ -100,7 +100,8 @@ private ResponseEntity<ListMagnitudFisicas> formatearDatos(List<MagnitudFisica> 
         LocalDateTime fechaInicio;
         LocalDateTime fechaFin;
         switch (filtro.tipo()){
-            case "1h":{fechaInicio =  LocalDateTime.now().minusHours(1);
+            case "1h":{
+                fechaInicio =  LocalDateTime.now().minusHours(1);
                 fechaFin = LocalDateTime.now();
                 break;
             }
@@ -118,7 +119,7 @@ private ResponseEntity<ListMagnitudFisicas> formatearDatos(List<MagnitudFisica> 
                 fechaFin = LocalDateTime.now();;
                 break;
             }
-            case "Personalizado":{
+            case "Personalizado","Atras","Adelante":{
                 fechaInicio =  LocalDateTime.of(filtro.anioInicio(),filtro.mesInicio(),filtro.diaInicio(),filtro.hInicio(),filtro.minutos());
                 fechaFin = LocalDateTime.of(filtro.anioFin(),filtro.mesFin(),filtro.diaFin(),filtro.hFin(),filtro.minutos());
                 break;

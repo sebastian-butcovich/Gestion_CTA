@@ -2,7 +2,7 @@ import { SideBarMenu } from "@/component/sideBar/SideBarMenu";
 import type { SideBarMenuCard, SideBarMenuItem } from "@/types/types";
 import { FaBusSimple } from "react-icons/fa6";
 import { SiNginxproxymanager } from "react-icons/si";
-import pictureProfile from "./../../../../../../../../../../Imágenes/Camera/IMG_20260508_214213.jpg";
+import pictureProfile from "./../../../../../../../../../../Imágenes/Lógica Salvar datos de telemetria.png";
 import { Outlet } from "react-router-dom";
 import "./estilosGenerales.scss"
 export function BasicView() {

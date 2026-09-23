@@ -48,7 +48,7 @@ export function VehiculosElectricos(){
     },[])
     return(<div className="contenedor">
         <h1 className="titulo">Vehículos eléctricos</h1>
-        <div className="vehiculos">{ vehiculos.length !=0 ?vehiculos.map((vehiculo)=>(   
+        <div className="vehiculos">{ vehiculos.length !=0 ?vehiculos.map((vehiculo:any)=>(   
             <div className="vehiculos_internos">
                 <TarjetaVehiculo  key={vehiculo.id} nombre={vehiculo.nombre} foto={img} destino="/vistaInterna" ubicacion="" id={vehiculo.id} ></TarjetaVehiculo>
                 <button className="vehiculos_internos_boton_eliminar" onClick={()=>accionEliminarVehiculo(vehiculo.id)}>ELIMINAR</button>

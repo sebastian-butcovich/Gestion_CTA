@@ -28,7 +28,9 @@ export function formatearDatos(magnitudes:any,tipo:string){
                   fFormateada = `${d.getDate()}/${d.getMonth()+1}-${d.getHours()}:${d.getMinutes()}`;
                   break;
             }
-            case "1h":{
+            case "1h": 
+            case"Atras":
+            case "Adelante":{
                 fFormateada = `${d.getHours()}:${d.getMinutes()}:${d.getSeconds()}`;
                 break;
             }
@@ -66,10 +68,10 @@ export function formatearParaGraficar(magnitudes:any){
      for(let m=0;m<magnitudes.length/4;m++){
         formateo.push({
         fecha:magnitudes[4*m].fecha,
-        carga:magnitudes[4*m].valor,
-        corriente:magnitudes[4*m+1].valor,
-        tension:magnitudes[4*m+2].valor,
-        temperatura:magnitudes[4*m+3].valor});
+        carga:magnitudes[4*m].valor.toFixed(2),
+        corriente:magnitudes[4*m+1].valor.toFixed(2),
+        tension:magnitudes[4*m+2].valor.toFixed(2),
+        temperatura:magnitudes[4*m+3].valor.toFixed(2)});
      }
     // console.log(formateo)
      return formateo;
