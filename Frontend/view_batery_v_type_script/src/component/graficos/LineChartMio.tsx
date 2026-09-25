@@ -37,7 +37,7 @@ export function LineChartMio({ datos }: { datos: any }) {
                     orientation="left"
                     fontSize={15}
                     tick={{ fill: '#94a3b8' }}
-                    domain={[-150,205]}
+                    domain={[-170,205]}
                 />
         
                 

@@ -16,7 +16,6 @@ export const Switch: React.FC<SwitchProps> = ({ checked, onChange, disabled = fa
     onChange(event.target.checked);
     localStorage.setItem('switchState', event.target.checked.toString());
   };
-
   return (
     <div className="switch-wrapper">
       <label>{texto}</label>

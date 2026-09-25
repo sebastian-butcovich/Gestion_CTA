@@ -29,13 +29,13 @@ export default function BarChartComponente(props:BarCharProps){
                     margin={{ top: 20, right: 30, left: 10, bottom: 25 }}
                 >
                     {/* Grilla horizontal sutil */}
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#c0c5cd" vertical={false} />
 
                     {/* Eje X estilizado y limpio */}
                     <XAxis 
                         dataKey="fechaEntrada" 
                         stroke="#64748b" 
-                        fontSize={11}
+                        fontSize={15}
                         tickFormatter={formatearFechaX}
                         tick={{ fill: '#94a3b8' }}
                         angle={-20}
@@ -45,7 +45,7 @@ export default function BarChartComponente(props:BarCharProps){
                     {/* Eje Y suave */}
                     <YAxis 
                         stroke="#64748b" 
-                        fontSize={11}
+                        fontSize={15}
                         tick={{ fill: '#94a3b8' }}
                     />
 
@@ -69,13 +69,13 @@ export default function BarChartComponente(props:BarCharProps){
                     <Bar 
                         dataKey="carga" 
                         fill="#3b82f6" 
-                        name="Descargas" 
+                        name="Carga" 
                         radius={[4, 4, 0, 0]} 
                     />
                     <Bar 
                         dataKey="descarga" 
                         fill="#22c55e" 
-                        name="Cargas" 
+                        name="Descarga" 
                         radius={[4, 4, 0, 0]} 
                     />
                     <Bar 

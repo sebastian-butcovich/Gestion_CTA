@@ -49,7 +49,16 @@
     justify-content: center;
     align-items: center;
 }
-
+.contenedor_botonera_filtro-switch_filtro{
+    display:flex;
+    align-items:center
+}
+.contenedor_switch_graficos_ejes{
+    margin-bottom:2rem;
+}
+.contenedor_switch_filtro{
+    margin-left:2rem;
+}
 //Botones  de desplazamiento
 .boton_desplazamiento {
     margin-top: 0.5rem;

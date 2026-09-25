@@ -75,6 +75,7 @@ export function Telemetria() {
   // Cada vez que cambie el timeRange, se dispara la consulta al backend
   useEffect(() => {
     obtenerDatosDelMicro();
+    console.log("filtro activo?", filtroActivo)
   }, [timeRange]);
   //Guarda la respuesta de la última petición realizada
   const [magnitudes, setMagnitudes] = useState([]);
@@ -103,16 +104,17 @@ export function Telemetria() {
     console.log(fDAux);
     setDatos(fDAux);
   }
-  function recuperarSwitch() {
-    const switchState = localStorage.getItem('switchState');
+  function recuperarSwitch(nombre: string) {
+    const switchState = localStorage.getItem(nombre);
     if (switchState !== null) {
       setEjes(switchState === 'true');
-    }else{
+    } else {
       setEjes(false);
     }
   }
+
   useEffect(() => {
-    recuperarSwitch();
+    recuperarSwitch("switchState");
     const intervalId = setInterval(() => {
       if (filtro.tipo === "") {
         console.log("Se obtiene la telemetría sin filtro")
@@ -128,7 +130,9 @@ export function Telemetria() {
   return (<div className="contenedor" >
     <div className="contenedor-interno">
       <h1 className="titulo">Telemetria del automóvil</h1>
-      <Switch checked={ejes} onChange={(checked) => setEjes(checked)} texto="Gráfico con ejes"  />
+      <div className="contenedor_switch_graficos_ejes">
+        <Switch checked={ejes} onChange={(checked) => setEjes(checked)}  texto="Gráfico con ejes" />
+      </div>
     </div>
     <div className="contenedor-grafico">
       <div className="p-6 bg-slate-950 rounded-xl border border-slate-800 space-y-4 w-full h-auto contenedor-grafico-carga-descarga-uno">
@@ -137,21 +141,24 @@ export function Telemetria() {
             <h2 className="text-xl font-semibold text-white">{nombreVehiculo}</h2>
             <p className="text-xs text-slate-400">Magnitudes - Historial</p>
           </div>
-          {/* Botonera de Rangos de Tiempo */}
+          <div className="contenedor_botonera_filtro-switch_filtro">
+            {/* Botonera de Rangos de Tiempo */}
             <div className="flex justify-between bg-slate-900 p-1 rounded-lg border border-slate-800 text-xs w-160 mt-2">
               {[
-                { label: "<", value:"Atras"},
+                { label: "<", value: "Atras" },
                 { label: "1 Hora", value: "1h" },
                 { label: "24 Horas", value: "24h" },
                 { label: "7 Días", value: "7d" },
                 { label: "Mes actual", value: "Mes" },
                 { label: "Personalizado", value: "Personalizado" },
-                { label: ">", value:"Adelante"}
+                { label: ">", value: "Adelante" }
               ].map((item) => (
                 <button
                   key={item.value}
                   onClick={async () => {
-                    if (timeRange === item.value && timeRange !="Adelante" && timeRange != "Atras") {
+                    setFiltroActivo(true)
+                    if (timeRange === item.value && timeRange != "Adelante" && timeRange != "Atras") {
+                      setFiltroActivo(false)
                       setTimeRange("")
                       localStorage.removeItem("horaInicio")
                       localStorage.removeItem("seFiltro")
@@ -266,17 +273,17 @@ export function Telemetria() {
                         }
                         break;
                       }
-                      case "Atras":{
+                      case "Atras": {
                         filtro.tipo = "Atras"
-                        if(localStorage.getItem("seFiltro") == null ||localStorage.getItem("seFiltro")!="1"){
-                          localStorage.setItem("seFiltro","1");
-                          filtro.hInicio =  fechaHora.getHours()-1;
-                          filtro.hFin =  fechaHora.getHours();
-                          localStorage.setItem("horaInicio",filtro.hInicio.toString());
-                        }else{
-                          filtro.hFin = parseInt(localStorage.getItem("horaInicio")!!,10)
-                          filtro.hInicio = parseInt(localStorage.getItem("horaInicio")!!,10)-1;
-                          localStorage.setItem("horaInicio",filtro.hInicio.toString());
+                        if (localStorage.getItem("seFiltro") == null || localStorage.getItem("seFiltro") != "1") {
+                          localStorage.setItem("seFiltro", "1");
+                          filtro.hInicio = fechaHora.getHours() - 1;
+                          filtro.hFin = fechaHora.getHours();
+                          localStorage.setItem("horaInicio", filtro.hInicio.toString());
+                        } else {
+                          filtro.hFin = parseInt(localStorage.getItem("horaInicio")!!, 10)
+                          filtro.hInicio = parseInt(localStorage.getItem("horaInicio")!!, 10) - 1;
+                          localStorage.setItem("horaInicio", filtro.hInicio.toString());
                         }
                         //GetDate() -> Te devuelve el día del mes, no getDay(), ese devuelve el día de la semana siendo 0 domingo 6 sabado
                         filtro.diaInicio = filtro.diaFin = fechaHora.getDate()
@@ -285,17 +292,17 @@ export function Telemetria() {
                         filtro.anioInicio = filtro.anioFin = fechaHora.getFullYear()
                         break;
                       }
-                      case "Adelante":{
+                      case "Adelante": {
                         filtro.tipo = "Adelante"
-                        if(localStorage.getItem("seFiltro") == null ||localStorage.getItem("seFiltro")!="1"){
-                          localStorage.setItem("seFiltro","1");
-                          filtro.hInicio =  fechaHora.getHours();
-                          filtro.hFin =  fechaHora.getHours()+1;
-                          localStorage.setItem("horaInicio",filtro.hInicio.toString());
-                        }else{
-                          filtro.hFin = parseInt(localStorage.getItem("horaInicio")!!,10)+2
-                          filtro.hInicio = parseInt(localStorage.getItem("horaInicio")!!,10)+1;
-                          localStorage.setItem("horaInicio",filtro.hInicio.toString());
+                        if (localStorage.getItem("seFiltro") == null || localStorage.getItem("seFiltro") != "1") {
+                          localStorage.setItem("seFiltro", "1");
+                          filtro.hInicio = fechaHora.getHours();
+                          filtro.hFin = fechaHora.getHours() + 1;
+                          localStorage.setItem("horaInicio", filtro.hInicio.toString());
+                        } else {
+                          filtro.hFin = parseInt(localStorage.getItem("horaInicio")!!, 10) + 2
+                          filtro.hInicio = parseInt(localStorage.getItem("horaInicio")!!, 10) + 1;
+                          localStorage.setItem("horaInicio", filtro.hInicio.toString());
                         }
                         //GetDate() -> Te devuelve el día del mes, no getDay(), ese devuelve el día de la semana siendo 0 domingo 6 sabado
                         filtro.diaInicio = filtro.diaFin = fechaHora.getDate()
@@ -304,7 +311,7 @@ export function Telemetria() {
                         filtro.anioInicio = filtro.anioFin = fechaHora.getFullYear()
                         break;
                       }
-                      case "": {
+                      case " ": {
                         console.log("Se quita el filtro temporal")
                         localStorage.removeItem("horaInicio")
                         localStorage.removeItem("seFiltro")
@@ -325,9 +332,9 @@ export function Telemetria() {
                     }
                     obtenerDatosFiltrados();
                   }}
-                  className={`px-3 py-1.5 rounded-md transition-all ${timeRange === item.value
-                    ? "bg-emerald-500 text-slate-950 font-medium shadow-md shadow-emerald-500/20"
-                    : "text-slate-400 hover:text-white"
+                  className={`px-3 py-1.5 rounded-md transition-all font-bold ${timeRange === item.value
+                      ? "bg-emerald-400 text-white shadow-lg shadow-emerald-500/30" // Activo: Verde brillante + texto negro
+                      : "text-slate-300 hover:text-white hover:bg-slate-800"         // Inactivo: Texto claro visible
                     }`}
                 >
                   {item.label}
@@ -335,6 +342,12 @@ export function Telemetria() {
 
               ))}
             </div>
+            <div className="contenedor_switch_filtro">
+              <Switch checked={filtroActivo} onChange={() => {setFiltroActivo(false); filtro.tipo=""; setTimeRange("")} }  texto="Filtro activo" />
+            </div>
+
+          </div>
+
           {timeRange === "Personalizado" && (
             <div className="flex flex-wrap mt-5 items-center gap-4 bg-slate-900 p-4 rounded-lg border border-slate-800 text-xs text-white animation-fadeIn">
 
