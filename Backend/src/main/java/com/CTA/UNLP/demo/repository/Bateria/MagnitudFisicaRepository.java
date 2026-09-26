@@ -13,6 +13,7 @@ import java.util.List;
 @Repository
 public interface MagnitudFisicaRepository extends JpaRepository<MagnitudFisica,Long> {
     public List<MagnitudFisica> findByBateriaId(Long idBateria);
+    List<MagnitudFisica> findTop500ByBateriaIdOrderByIdDesc(Long bateriaId);
     @Query("SELECT m FROM MagnitudFisica m where m.bateria.id=:id and m.fecha between :fecha1 and :fecha2")
     public List<MagnitudFisica> findByFecha(@Param("id")Long id, @Param("fecha1") LocalDateTime fecha1, @Param("fecha2")LocalDateTime fecha2);
 }

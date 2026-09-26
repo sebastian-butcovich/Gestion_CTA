@@ -15,14 +15,13 @@ import com.CTA.UNLP.demo.repository.Bateria.TipoMagnitudRepository;
 import com.CTA.UNLP.demo.repository.Vehiculo.VehiculoRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -80,11 +79,13 @@ public ResponseEntity<ListMagnitudFisicas> obtenerMagnitudes(Long idBateria){
     if(b.isEmpty()){
         return ResponseEntity.badRequest().body(new ListMagnitudFisicas(null,"No existe un id de bateria" + idBateria));
     }
-        List<MagnitudFisica> magnitudesFisicas = magnitudFisicaRepository.findByBateriaId(idBateria);
+        List<MagnitudFisica> magnitudesFisicas = magnitudFisicaRepository.findTop500ByBateriaIdOrderByIdDesc(idBateria);
+        //Invierte el orden de la lista
+        Collections.reverse(magnitudesFisicas);
         if(magnitudesFisicas.isEmpty()){
             return ResponseEntity.ok(new ListMagnitudFisicas(new ArrayList<MagnitudFisicaResponse>(),"No hay magnitudes asociadas a esta id de bateria"+idBateria));
         }
-        return formatearDatos(magnitudesFisicas,idBateria);
+        return ReducirLista(idBateria,magnitudesFisicas);
 }
 private ResponseEntity<ListMagnitudFisicas> formatearDatos(List<MagnitudFisica> magnitudesFisicas, Long idBateria) {
     List<MagnitudFisicaResponse> magnitudFisicaResponses = new ArrayList<MagnitudFisicaResponse>();
@@ -135,6 +136,10 @@ private ResponseEntity<ListMagnitudFisicas> formatearDatos(List<MagnitudFisica> 
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
         datos = magnitudFisicaRepository.findByFecha(idBateria,fechaInicio,fechaFin);
+        return ReducirLista(idBateria, datos);
+    }
+
+    private @NonNull ResponseEntity<ListMagnitudFisicas> ReducirLista(Long idBateria, List<MagnitudFisica> datos) {
         int paso;
         if(datos.size()<=60){
             paso = 1;
@@ -142,13 +147,13 @@ private ResponseEntity<ListMagnitudFisicas> formatearDatos(List<MagnitudFisica> 
            paso = datos.size()/(60);
         }
         List<MagnitudFisica> resultado = new ArrayList<MagnitudFisica>();
-        for(int i=0; i<datos.size()-3; i+=4*paso){
+        for(int i = 0; i< datos.size()-3; i+=4*paso){
             resultado.add(datos.get(i));
             resultado.add(datos.get(i+1));
             resultado.add(datos.get(i+2));
             resultado.add(datos.get(i+3));
         }
-        return formatearDatos(resultado,idBateria);
+        return formatearDatos(resultado, idBateria);
     }
 
     private TipoMagnitud buscarTipoMagnitud(String tipo){
