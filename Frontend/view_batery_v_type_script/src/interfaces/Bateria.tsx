@@ -10,3 +10,15 @@ export interface DescargaCarga {
     diferenciaCarga:number
     bateriaId:number
 }
+export interface Filtro {
+    minutos: number
+    hInicio: number;
+    hFin: number;
+    diaInicio: number,
+    diaFin: number,
+    mesInicio: number,
+    mesFin: number,
+    anioInicio: number,
+    anioFin: number,
+    tipo:string
+}
