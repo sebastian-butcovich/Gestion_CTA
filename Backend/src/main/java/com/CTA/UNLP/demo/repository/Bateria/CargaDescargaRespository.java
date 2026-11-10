@@ -9,4 +9,5 @@ import java.util.List;
 public interface CargaDescargaRespository  extends JpaRepository<CargaDescarga,Integer> {
     Example<? extends CargaDescarga> id(Long id);
     public List<CargaDescarga> findAllByBateriaId(Long idBateria);
+    public List<CargaDescarga> findTop500ByBateriaId(Long idBateria);
 }

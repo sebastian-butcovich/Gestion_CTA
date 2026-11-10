@@ -57,7 +57,7 @@ public class CargaDescargaService {
                 cd.descarga() < 0.0);
     }
     public ResponseEntity<List<CargaDescargaIn>> obtenerCargasDescargas(Long idBateria){
-        List<CargaDescarga> cargaDescargas = cargaDescargaRepository.findAllByBateriaId(idBateria);
+        List<CargaDescarga> cargaDescargas = cargaDescargaRepository.findTop500ByBateriaId(idBateria);
         if(cargaDescargas.isEmpty()){
             return ResponseEntity.notFound().build();
         }

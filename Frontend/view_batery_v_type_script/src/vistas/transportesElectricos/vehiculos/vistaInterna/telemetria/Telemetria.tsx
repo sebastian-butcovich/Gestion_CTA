@@ -9,7 +9,8 @@ import { formatearDatos, formatearParaGraficar } from "@/util/formatearDatos";
 import { obtenerMagnitudes, obtenerMagnitudesFiltradas } from "@/util/peticiones/peticionesMagnitud";
 import Swal from "sweetalert2";
 import { Switch } from "@/component/switch/Switch";
-import {CalcularFechas} from '@/util/fechas'
+import { CalcularFechas, determinarNumeroDeDias } from '@/util/fechas'
+import { FechaHoraComponente } from "@/component/basic/fechaHora/FechaHoraComponete";
 export function Telemetria() {
   const location = useLocation()
   const id = location.state.id
@@ -72,9 +73,15 @@ export function Telemetria() {
     }
   }
   // Cada vez que cambie el timeRange, se dispara la consulta al backend
+  // useEffect(() => {
+   
+  //   console.log("useEffect 1")
+  // }, [timeRange]);
+  //Este useEffect solo sirve para cuando la vista nace por primera ves.
   useEffect(() => {
-    obtenerDatosDelMicro();
-  }, [timeRange]);
+    accionLimpiarFiltro()
+    console.log("useEffect 2")
+  }, [])
   //Guarda la respuesta de la última petición realizada
   const [magnitudes, setMagnitudes] = useState([]);
   //Guarda los datos formateados para representarlos en el gráfico
@@ -99,6 +106,18 @@ export function Telemetria() {
     //Formateo los datos para poder mostrarlo en el gráfico
     let fDAux = formatearParaGraficar(dAux);
     setDatos(fDAux);
+    if (filtro.tipo != "1h" 
+      && filtro.tipo != "Atras" 
+      && filtro.tipo != "Adelante") {
+      //Separador del día con respecto al mes y hora
+      let diaInicio = fDAux[0].fecha.split('/')
+      const nuevoDia = +diaInicio[0];
+
+      // setFiltro(prevFiltro=>({
+      //   ...prevFiltro,
+      //   diaInicio:nuevoDia
+      // }))
+    }
   }
   function recuperarSwitch(nombre: string) {
     const switchState = localStorage.getItem(nombre);
@@ -107,6 +126,32 @@ export function Telemetria() {
     } else {
       setEjes(false);
     }
+  }
+  function accionLimpiarFiltro() {
+    setFiltroActivo(false);
+    filtro.tipo = "";
+    setTimeRange("")
+    localStorage.removeItem("anioFin");
+    localStorage.removeItem("anioInicio");
+    localStorage.removeItem("diaFin");
+    localStorage.removeItem("diaInicio");
+    localStorage.removeItem("horaFin");
+    localStorage.removeItem("horaInicio");
+    localStorage.removeItem("mesInicio");
+    localStorage.removeItem("mesFin");
+    localStorage.removeItem("setFiltro")
+    setFiltro({
+      minutos: 0.0,
+      hInicio: 0.0,
+      hFin: 0.0,
+      anioInicio: 0.0,
+      anioFin: 0.0,
+      diaInicio: 0.0,
+      diaFin: 0.0,
+      mesInicio: 0.0,
+      mesFin: 0.0,
+      tipo: ""
+    })
   }
 
   useEffect(() => {
@@ -117,14 +162,18 @@ export function Telemetria() {
       } else {
         obtenerDatosFiltrados();
       }
+       obtenerDatosDelMicro();
+      console.log("useEffect 3")
     }, 5000);
     return () => clearInterval(intervalId)
   }, [filtro])
   return (<div className="contenedor" >
     <div className="contenedor-interno">
-      <h1 className="titulo">Telemetria del automóvil</h1>
+      <div className="contenedor-titulo">
+        <h1 className="titulo-telemetria">Telemetría del automóvil</h1>
+      </div>
       <div className="contenedor_switch_graficos_ejes">
-        <Switch checked={ejes} onChange={(checked) => setEjes(checked)}  texto="Gráfico con ejes" />
+        <Switch checked={ejes} onChange={(checked) => setEjes(checked)} texto="Gráfico con ejes" numeroFiltro={0} />
       </div>
     </div>
     <div className="contenedor-grafico">
@@ -135,6 +184,8 @@ export function Telemetria() {
             <p className="text-xs text-slate-400">Magnitudes - Historial</p>
           </div>
           <div className="contenedor_botonera_filtro-switch_filtro">
+            {/*Fecha del filtro */}
+            {filtroActivo ? <FechaHoraComponente filtroProps={filtro} /> : <div></div>}
             {/* Botonera de Rangos de Tiempo */}
             <div className="flex justify-between bg-slate-900 p-1 rounded-lg border border-slate-800 text-xs w-160 mt-2">
               {[
@@ -154,7 +205,7 @@ export function Telemetria() {
                       setFiltroActivo(false)
                       setTimeRange("")
                       localStorage.removeItem("horaInicio")
-                      localStorage.removeItem("seFiltro")
+                      localStorage.removeItem("setFiltro")
                       setFiltro({
                         minutos: 0.0,
                         hInicio: 0.0,
@@ -177,7 +228,7 @@ export function Telemetria() {
                         filtro.hInicio = fechaHora.getHours() - 1
                         filtro.hFin = fechaHora.getHours()
                         //GetDate() -> Te devuelve el día del mes, no getDay(), ese devuelve el día de la semana siendo 0 domingo 6 sabado
-                        filtro.diaInicio = filtro.diaFin = fechaHora.getDate()
+                        filtro.diaInicio = filtro.diaFin = fechaHora.getDate() 
                         //getMonth() -> Te devuelve el mes anterior al que se está actualmente.
                         filtro.mesInicio = filtro.mesFin = fechaHora.getMonth() + 1
                         filtro.anioInicio = filtro.anioFin = fechaHora.getFullYear()
@@ -186,22 +237,25 @@ export function Telemetria() {
                         } else {
                           filtro.tipo = "1h"
                         }
+                        setFiltro(filtro)
                         break;
                       }
                       case "24h": {
                         filtro.minutos = fechaHora.getMinutes()
                         filtro.hInicio = filtro.hFin = fechaHora.getHours()
                         //GetDate() -> Te devuelve el día del mes, no getDay(), ese devuelve el día de la semana siendo 0 domingo 6 sabado
-                        filtro.diaInicio = fechaHora.getDate() - 1
                         filtro.diaFin = fechaHora.getDate()
                         //getMonth() -> Te devuelve el mes anterior al que se está actualmente.
-                        filtro.mesInicio = filtro.mesFin = fechaHora.getMonth() + 1
+                        filtro.mesInicio = fechaHora.getMonth() +1 
+                        filtro.mesFin = fechaHora.getMonth() +1
                         filtro.anioInicio = filtro.anioFin = fechaHora.getFullYear()
+                        filtro.diaInicio = fechaHora.getDate()-1
                         if (filtro.tipo === "24h") {
                           filtro.tipo = ""
                         } else {
                           filtro.tipo = "24h"
                         }
+                        setFiltro(filtro)
                         break;
                       }
                       case "7d": {
@@ -232,6 +286,7 @@ export function Telemetria() {
                         } else {
                           filtro.tipo = "7d"
                         }
+                        setFiltro(filtro)
                         break;
                       }
                       case "Personalizado": {
@@ -249,107 +304,109 @@ export function Telemetria() {
                           setFechaFin("");
                           setHoraFin("");
                         }
+                        setFiltro(filtro)
                         break;
                       }
                       case "Mes": {
-                        filtro.diaInicio = 1;
+                        filtro.diaInicio = fechaHora.getDate();
                         filtro.diaFin = fechaHora.getDate()
                         filtro.minutos = fechaHora.getMinutes();
-                        filtro.mesInicio = filtro.mesFin = fechaHora.getMonth() + 1
+                        filtro.mesInicio = fechaHora.getMonth()
+                        filtro.mesFin = fechaHora.getMonth() + 1
                         filtro.anioInicio = filtro.anioFin = fechaHora.getFullYear()
                         if (filtro.tipo === "mes") {
                           filtro.tipo = ""
                         } else {
                           filtro.tipo = "mes"
                         }
+                        setFiltro(filtro)
                         break;
                       }
                       case "Atras": {
                         filtro.tipo = "Atras"
-                        if (localStorage.getItem("seFiltro") == null || localStorage.getItem("seFiltro") != "1") {
-                          localStorage.setItem("seFiltro", "1");
+                        if (localStorage.getItem("setFiltro") == null || localStorage.getItem("setFiltro") != "1") {
+                          localStorage.setItem("setFiltro", "1");
                           filtro.hFin = fechaHora.getHours();
                           filtro.hInicio = fechaHora.getHours() - 1;
-                          filtro.mesFin = fechaHora.getMonth()+1;
+                          filtro.mesFin = fechaHora.getMonth() + 1;
                           filtro.diaInicio = fechaHora.getDate()
                           filtro.diaFin = fechaHora.getDate()
-                          filtro.mesInicio = fechaHora.getMonth()+1;
+                          filtro.mesInicio = fechaHora.getMonth() + 1;
                           filtro.anioInicio = fechaHora.getFullYear();
                           filtro.anioFin = fechaHora.getFullYear();
                           localStorage.setItem("horaInicio", filtro.hInicio.toString());
                           localStorage.setItem("horaFin", filtro.hFin.toString());
-                          localStorage.setItem("diaInicio",filtro.diaInicio.toString());
-                          localStorage.setItem("diaFin",filtro.diaFin.toString());
-                          localStorage.setItem("mesInicio",filtro.mesInicio.toString());
-                          localStorage.setItem("mesFin",filtro.mesFin.toString());
-                          localStorage.setItem("anioInicio",filtro.anioInicio.toString());
-                          localStorage.setItem("anioFin",filtro.anioFin.toString());
+                          localStorage.setItem("diaInicio", filtro.diaInicio.toString());
+                          localStorage.setItem("diaFin", filtro.diaFin.toString());
+                          localStorage.setItem("mesInicio", filtro.mesInicio.toString());
+                          localStorage.setItem("mesFin", filtro.mesFin.toString());
+                          localStorage.setItem("anioInicio", filtro.anioInicio.toString());
+                          localStorage.setItem("anioFin", filtro.anioFin.toString());
                         } else {
                           console.log("pero estas aca pibe")
-                          filtro.hFin = parseInt(localStorage.getItem("horaFin")!!, 10); 
+                          filtro.hFin = parseInt(localStorage.getItem("horaFin")!!, 10);
                           filtro.hInicio = parseInt(localStorage.getItem("horaInicio")!!, 10);
-                          filtro.diaInicio = parseInt(localStorage.getItem("diaInicio")!!,10);
-                          filtro.diaFin = parseInt(localStorage.getItem("diaFin")!!,10);
-                          filtro.mesInicio  = parseInt(localStorage.getItem("mesInicio")!!,10);
-                          filtro.mesFin =  parseInt(localStorage.getItem("mesFin")!!,10);
-                          filtro.anioInicio  =  parseInt(localStorage.getItem("anioInicio")!!,10);
-                          filtro.anioFin  =  parseInt(localStorage.getItem("anioFin")!!,10); 
+                          filtro.diaInicio = parseInt(localStorage.getItem("diaInicio")!!, 10);
+                          filtro.diaFin = parseInt(localStorage.getItem("diaFin")!!, 10);
+                          filtro.mesInicio = parseInt(localStorage.getItem("mesInicio")!!, 10);
+                          filtro.mesFin = parseInt(localStorage.getItem("mesFin")!!, 10);
+                          filtro.anioInicio = parseInt(localStorage.getItem("anioInicio")!!, 10);
+                          filtro.anioFin = parseInt(localStorage.getItem("anioFin")!!, 10);
                           setFiltro(CalcularFechas(filtro));
                           localStorage.setItem("horaInicio", filtro.hInicio.toString());
                           localStorage.setItem("horaFin", filtro.hFin.toString());
-                          localStorage.setItem("diaInicio",filtro.diaInicio.toString());
-                          localStorage.setItem("diaFin",filtro.diaFin.toString());
-                          localStorage.setItem("mesInicio",filtro.mesInicio.toString());
-                          localStorage.setItem("mesFin",filtro.mesFin.toString());
-                          localStorage.setItem("anioInicio",filtro.anioInicio.toString());
-                          localStorage.setItem("anioFin",filtro.anioFin.toString());
+                          localStorage.setItem("diaInicio", filtro.diaInicio.toString());
+                          localStorage.setItem("diaFin", filtro.diaFin.toString());
+                          localStorage.setItem("mesInicio", filtro.mesInicio.toString());
+                          localStorage.setItem("mesFin", filtro.mesFin.toString());
+                          localStorage.setItem("anioInicio", filtro.anioInicio.toString());
+                          localStorage.setItem("anioFin", filtro.anioFin.toString());
                         }
-                        
                         break;
                       }
                       case "Adelante": {
                         filtro.tipo = "Adelante"
-                        if (localStorage.getItem("seFiltro") == null || localStorage.getItem("seFiltro") != "1") {
-                          localStorage.setItem("seFiltro", "1");
-                          filtro.hFin = fechaHora.getHours()+1;
+                        if (localStorage.getItem("setFiltro") == null || localStorage.getItem("setFiltro") != "1") {
+                          localStorage.setItem("setFiltro", "1");
+                          filtro.hFin = fechaHora.getHours() + 1;
                           filtro.hInicio = fechaHora.getHours();
-                          filtro.mesFin = fechaHora.getMonth()+1;
+                          filtro.mesFin = fechaHora.getMonth() + 1;
                           filtro.diaInicio = fechaHora.getDate()
-                          filtro.mesInicio = fechaHora.getMonth()+1;
+                          filtro.mesInicio = fechaHora.getMonth() + 1;
                           filtro.anioInicio = fechaHora.getFullYear();
                           filtro.anioFin = fechaHora.getFullYear();
                           localStorage.setItem("horaInicio", filtro.hInicio.toString());
                           localStorage.setItem("horaFin", filtro.hFin.toString());
-                          localStorage.setItem("diaInicio",filtro.diaInicio.toString());
-                          localStorage.setItem("diaFin",filtro.diaFin.toString());
-                          localStorage.setItem("mesInicio",filtro.mesInicio.toString());
-                          localStorage.setItem("mesFin",filtro.mesFin.toString());
-                          localStorage.setItem("anioInicio",filtro.anioInicio.toString());
-                          localStorage.setItem("anioFin",filtro.anioFin.toString());
+                          localStorage.setItem("diaInicio", filtro.diaInicio.toString());
+                          localStorage.setItem("diaFin", filtro.diaFin.toString());
+                          localStorage.setItem("mesInicio", filtro.mesInicio.toString());
+                          localStorage.setItem("mesFin", filtro.mesFin.toString());
+                          localStorage.setItem("anioInicio", filtro.anioInicio.toString());
+                          localStorage.setItem("anioFin", filtro.anioFin.toString());
                         } else {
-                         filtro.hFin = parseInt(localStorage.getItem("horaFin")!!, 10); 
+                          filtro.hFin = parseInt(localStorage.getItem("horaFin")!!, 10);
                           filtro.hInicio = parseInt(localStorage.getItem("horaInicio")!!, 10);
-                          filtro.diaInicio = parseInt(localStorage.getItem("diaInicio")!!,10);
-                          filtro.diaFin = parseInt(localStorage.getItem("diaFin")!!,10);
-                          filtro.mesInicio  = parseInt(localStorage.getItem("mesInicio")!!,10);
-                          filtro.mesFin =  parseInt(localStorage.getItem("mesFin")!!,10);
-                          filtro.anioInicio  =  parseInt(localStorage.getItem("anioInicio")!!,10);
-                          filtro.anioFin  =  parseInt(localStorage.getItem("anioFin")!!,10); 
+                          filtro.diaInicio = parseInt(localStorage.getItem("diaInicio")!!, 10);
+                          filtro.diaFin = parseInt(localStorage.getItem("diaFin")!!, 10);
+                          filtro.mesInicio = parseInt(localStorage.getItem("mesInicio")!!, 10);
+                          filtro.mesFin = parseInt(localStorage.getItem("mesFin")!!, 10);
+                          filtro.anioInicio = parseInt(localStorage.getItem("anioInicio")!!, 10);
+                          filtro.anioFin = parseInt(localStorage.getItem("anioFin")!!, 10);
                           setFiltro(CalcularFechas(filtro));
                           localStorage.setItem("horaInicio", filtro.hInicio.toString());
                           localStorage.setItem("horaFin", filtro.hFin.toString());
-                          localStorage.setItem("diaInicio",filtro.diaInicio.toString());
-                          localStorage.setItem("diaFin",filtro.diaFin.toString());
-                          localStorage.setItem("mesInicio",filtro.mesInicio.toString());
-                          localStorage.setItem("mesFin",filtro.mesFin.toString());
-                          localStorage.setItem("anioInicio",filtro.anioInicio.toString());
-                          localStorage.setItem("anioFin",filtro.anioFin.toString());
+                          localStorage.setItem("diaInicio", filtro.diaInicio.toString());
+                          localStorage.setItem("diaFin", filtro.diaFin.toString());
+                          localStorage.setItem("mesInicio", filtro.mesInicio.toString());
+                          localStorage.setItem("mesFin", filtro.mesFin.toString());
+                          localStorage.setItem("anioInicio", filtro.anioInicio.toString());
+                          localStorage.setItem("anioFin", filtro.anioFin.toString());
                         }
                         break;
                       }
                       case " ": {
                         localStorage.removeItem("horaInicio")
-                        localStorage.removeItem("seFiltro")
+                        localStorage.removeItem("setFiltro")
                         setFiltro({
                           minutos: 0.0,
                           hInicio: 0.0,
@@ -368,8 +425,8 @@ export function Telemetria() {
                     obtenerDatosFiltrados();
                   }}
                   className={`px-3 py-1.5 rounded-md transition-all font-bold ${timeRange === item.value
-                      ? "bg-emerald-400 text-white shadow-lg shadow-emerald-500/30" // Activo: Verde brillante + texto negro
-                      : "text-slate-300 hover:text-white hover:bg-slate-800"         // Inactivo: Texto claro visible
+                    ? "bg-emerald-400 text-white shadow-lg shadow-emerald-500/30" // Activo: Verde brillante + texto negro
+                    : "text-slate-300 hover:text-white hover:bg-slate-800"         // Inactivo: Texto claro visible
                     }`}
                 >
                   {item.label}
@@ -377,9 +434,9 @@ export function Telemetria() {
 
               ))}
             </div>
-            <div className="contenedor_switch_filtro">
-              <Switch checked={filtroActivo} onChange={() => {setFiltroActivo(false); filtro.tipo=""; setTimeRange("")} }  texto="Filtro activo" />
-            </div>
+            {filtroActivo ? <div className="contenedor_switch_filtro">
+              <Switch checked={filtroActivo} onChange={() => { accionLimpiarFiltro() }} texto="Desactivar filtro" numeroFiltro={1} />
+            </div> : <div></div>}
 
           </div>
 

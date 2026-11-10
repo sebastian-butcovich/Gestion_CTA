@@ -1,16 +1,17 @@
-import React from "react";
+
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import BarChartComponente from '../../../../../component/graficos/barras/BarrasChart'
-import type {VistaInterna} from '../../../../../interfaces/Vehiculos'
 import {obtenerDescargasCargas} from '../../../../../util/peticiones/peticionesDescargaCarga'
 import type {DescargaCarga} from '../../../../../interfaces/Bateria'
 import "./descargaCarga.scss"
 export function DescargaCarga(){
     const [descargasCargas,setDescargasCargas] = useState<DescargaCarga[]>([])
     const [id, setId] = useState(-1);
+     const location = useLocation()
     async function obtenerDatos(){
-        setDescargasCargas(await obtenerDescargasCargas(1));
+        setId( location.state.id)
+        setDescargasCargas(await obtenerDescargasCargas(location.state.id));
         console.log(descargasCargas);
     }
     useEffect(()=>{

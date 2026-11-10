@@ -104,30 +104,36 @@ private ResponseEntity<ListMagnitudFisicas> formatearDatos(List<MagnitudFisica> 
             case "1h":{
                 fechaInicio =  LocalDateTime.now().minusHours(1);
                 fechaFin = LocalDateTime.now();
+                datos = magnitudFisicaRepository.findByFecha(idBateria,fechaInicio,fechaFin);
                 break;
             }
             case "24h":{
                 fechaInicio =  LocalDateTime.now().minusDays(1);
                 fechaFin = LocalDateTime.now();
+                datos = magnitudFisicaRepository.findByFechaReducido(idBateria,fechaInicio,fechaFin);
                 break;}
             case "7d":{
                 fechaInicio =  LocalDateTime.now().minusDays(7);
                 fechaFin = LocalDateTime.now();
+                datos = magnitudFisicaRepository.findByFechaReducido(idBateria,fechaInicio,fechaFin);
                 break;
             }
             case "mes":{
                 fechaInicio =  LocalDateTime.now().minusMonths(1);
                 fechaFin = LocalDateTime.now();;
+                datos = magnitudFisicaRepository.findByFechaReducido(idBateria,fechaInicio,fechaFin);
                 break;
             }
             case "Personalizado","Atras","Adelante":{
                 fechaInicio =  LocalDateTime.of(filtro.anioInicio(),filtro.mesInicio(),filtro.diaInicio(),filtro.hInicio(),filtro.minutos());
                 fechaFin = LocalDateTime.of(filtro.anioFin(),filtro.mesFin(),filtro.diaFin(),filtro.hFin(),filtro.minutos());
+                datos = magnitudFisicaRepository.findByFecha(idBateria,fechaInicio,fechaFin);
                 break;
             }
             default:{
                 fechaInicio =  LocalDateTime.now().minusDays(2);
                 fechaFin = LocalDateTime.now();
+                datos = magnitudFisicaRepository.findByFechaReducido(idBateria,fechaInicio,fechaFin);
                 break;
             }
 
@@ -135,7 +141,6 @@ private ResponseEntity<ListMagnitudFisicas> formatearDatos(List<MagnitudFisica> 
         if(filtro.tipo().isEmpty()) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
-        datos = magnitudFisicaRepository.findByFecha(idBateria,fechaInicio,fechaFin);
         return ReducirLista(idBateria, datos);
     }
 

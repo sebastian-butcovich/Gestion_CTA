@@ -3,13 +3,11 @@
 // Además reduce el tamaño de muestras totales a algo mas finito ya que es imposible mostrar miles de entradas en un gráfico
 export function formatearDatos(magnitudes:any,tipo:string){
     let formateadas=[];
-    console.log("Estoy aca",magnitudes)
     if(magnitudes.length > 90){
         for(let k=magnitudes.length-60;k<magnitudes.length;k++){
         //Obtengo la fecha
         let f = magnitudes[k].fecha;
         let d = new Date(f);
-        console.log(d.getHours())
         let fFormateada = `${d.getDate()}/${d.getHours()}:${d.getMinutes()}`;
         formateadas.push({
             fecha:fFormateada,

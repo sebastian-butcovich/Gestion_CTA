@@ -7,14 +7,20 @@ interface SwitchProps {
   onChange: (checked: boolean) => void;
   disabled?: boolean;
   texto?: string;
+  numeroFiltro:number
 }
 
-export const Switch: React.FC<SwitchProps> = ({ checked, onChange, disabled = false, texto="Switch"}) => {
+export const Switch: React.FC<SwitchProps> = ({ checked, onChange, disabled = false, texto="Switch", numeroFiltro}) => {
   
   // 2. Manejador del cambio de estado del checkbox
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     onChange(event.target.checked);
-    localStorage.setItem('switchState', event.target.checked.toString());
+    switch(numeroFiltro){
+      case 0:{
+        localStorage.setItem('switchState', event.target.checked.toString());
+        break;
+      }
+    }
   };
   return (
     <div className="switch-wrapper">

@@ -12,8 +12,10 @@ export function CalcularFechas(filtro:Filtro){
             }else if(filtro.hInicio -1 < 0 && filtro.diaInicio == 1){
                 //Cambio de mes
                 filtro.hInicio = 23;
-                filtro.mesFin = filtro.mesInicio -1;
-                filtro.diaInicio = filtro.diaFin = determinarNumeroDeDias(filtro.mesInicio)
+                filtro.hFin = 0;
+                filtro.mesInicio = filtro.mesInicio -1;
+                filtro.diaInicio =  determinarNumeroDeDias(filtro.mesInicio,filtro.anioInicio)
+                filtro.diaFin = 1;
             }else if(filtro.hInicio - 1<0 && fechaHora.getHours() !=0){
                 //Cambio de dia
                 filtro.hInicio = 23;
@@ -34,8 +36,8 @@ export function CalcularFechas(filtro:Filtro){
             if(
                 filtro.hFin == 23 && filtro.mesInicio == 12 && 
             (
-                    (filtro.diaInicio == 31 && determinarNumeroDeDias(filtro.mesInicio)==31)||
-                    (filtro.diaInicio == 30 && determinarNumeroDeDias(filtro.mesInicio)==30)
+                    (filtro.diaInicio == 31 && determinarNumeroDeDias(filtro.mesInicio,filtro.anioInicio)==31)||
+                    (filtro.diaInicio == 30 && determinarNumeroDeDias(filtro.mesInicio,filtro.anioInicio)==30)
                 )){
                 //Me voy a la última hora del día anterior
                 filtro.hFin = 0;
@@ -45,14 +47,15 @@ export function CalcularFechas(filtro:Filtro){
                 filtro.anioFin = filtro.anioInicio+1;
             }else if(filtro.hFin +1 > 23 && 
                 (
-                    (filtro.diaInicio == 31 && determinarNumeroDeDias(filtro.mesInicio)==31)||
-                    (filtro.diaInicio == 30 && determinarNumeroDeDias(filtro.mesInicio)==30)
+                    (filtro.diaInicio == 31 && determinarNumeroDeDias(filtro.mesInicio,filtro.anioInicio)==31)||
+                    (filtro.diaInicio == 30 && determinarNumeroDeDias(filtro.mesInicio,filtro.anioInicio)==30)
                 ) 
             ){
                 filtro.hInicio = 23;
                 filtro.hFin = 0;
-                filtro.mesFin = filtro.mesInicio +1;
-                filtro.diaFin +=1; 
+                filtro.mesFin +=1;
+                filtro.diaInicio = determinarNumeroDeDias(filtro.mesInicio,filtro.anioInicio);
+                filtro.diaFin =1; 
             }else if(filtro.hFin + 1>23 && fechaHora.getHours() !=0){
                 filtro.hInicio = 23;
                 filtro.hFin = 0;
@@ -70,7 +73,7 @@ export function CalcularFechas(filtro:Filtro){
     }
     return filtro;
 }
-function determinarNumeroDeDias(mes:number){
+export function determinarNumeroDeDias(mes:number,anio:number){
     switch(mes){
         case 1:
         case 3:
@@ -82,6 +85,10 @@ function determinarNumeroDeDias(mes:number){
             return 31;
         }
         case 2:{
+            //Año viciesto
+            if(anio % 4 == 0){
+                return 29;
+            }
             return 28;
         }
         default:{
