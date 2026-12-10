@@ -1,8 +1,8 @@
 package com.CTA.UNLP.demo.util;
 
-import com.CTA.UNLP.demo.modelo.Bateria.MagnitudFisica;
-import com.CTA.UNLP.demo.repository.Bateria.BateriaRepository;
-import com.CTA.UNLP.demo.repository.Vehiculo.VehiculoRepository;
+import com.CTA.UNLP.demo.modelo.bateria.MagnitudFisica;
+import com.CTA.UNLP.demo.repository.bateria.BateriaRepository;
+import com.CTA.UNLP.demo.repository.vehiculo.VehiculoRepository;
 import lombok.RequiredArgsConstructor;
 
 /***

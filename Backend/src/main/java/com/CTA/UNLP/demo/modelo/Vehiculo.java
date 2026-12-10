@@ -1,14 +1,10 @@
 package com.CTA.UNLP.demo.modelo;
 
-import com.CTA.UNLP.demo.modelo.Bateria.Bateria;
-import com.CTA.UNLP.demo.modelo.Partes.Partes;
+import com.CTA.UNLP.demo.modelo.bateria.Bateria;
 import jakarta.persistence.*;
-import lombok.Data;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
-
-import java.util.List;
 
 @Entity
 @Getter
