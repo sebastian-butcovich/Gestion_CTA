@@ -1,4 +1,4 @@
-import react, { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import type { Filtro } from '@/interfaces/Bateria'
 import './fechaHoraComponente.scss'
 interface Props {
@@ -20,7 +20,8 @@ export function FechaHoraComponente({ filtroProps }: Props) {
                     <p className="digito-space"> - </p>
                     <p className="digito-fecha">{filtroProps.hInicio}</p>
                     <p>:</p>
-                    <p className="digito-fecha">{filtroProps.minutos}</p>                </div>       
+                    <p className="digito-fecha">{filtroProps.minutos}</p>
+                </div>
             </div>
             <div className="contenedor-principal">
                 <p className="palabra-fecha">Fecha Fin:</p>
@@ -36,7 +37,7 @@ export function FechaHoraComponente({ filtroProps }: Props) {
                     <p className="digito-fecha">{filtroProps.minutos}</p>
                 </div>
             </div>
-        
+
         </div>
     );
 }

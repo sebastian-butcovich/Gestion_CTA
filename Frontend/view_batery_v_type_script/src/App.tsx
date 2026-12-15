@@ -1,16 +1,14 @@
 import "./App.css";
-import { Registro } from "./vistas/ingreso/Registro";
-import { Protector } from "./vistas/ingreso/Protector";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import { Proyecto } from "./vistas/gerencia/proyectos/Proyecto";
 import { BasicView } from "./vistas/VistaGeneral";
 import { VehiculosElectricos } from "./vistas/transportesElectricos/vehiculos/Vehiculos";
 import { VistaInternaVehiculo } from "./vistas/transportesElectricos/vehiculos/vistaInterna/VistarInternaVehiculo";
 import { Telemetria } from "./vistas/transportesElectricos/vehiculos/vistaInterna/telemetria/Telemetria";
 import { Partes } from "./vistas/transportesElectricos/vehiculos/vistaInterna/partes/Partes";
-import Proyectos from "./vistas/gerencia/proyectos/Proyectos";
+import Proyectos from './vistas/gerencia/Proyectos';
 import Configuracion from "./vistas/transportesElectricos/vehiculos/vistaInterna/configuracion/Configuracion";
 import {DescargaCarga} from "./vistas/transportesElectricos/vehiculos/vistaInterna/descargaCarga/DescargaCarga"
+import DistanciaCarga from "./vistas/transportesElectricos/vehiculos/vistaInterna/distanciaCarga/DistanciaCarga";
 const rutas = createBrowserRouter([
   {
     path: "/",
@@ -43,26 +41,11 @@ const rutas = createBrowserRouter([
       {
         path:"ciclos",
         element:<DescargaCarga/>
+      },
+      {
+        path:"distanciaCarga",
+        element:<DistanciaCarga/>
       }
-    ],
-  },
-  {
-    path: "registro",
-    element: <Registro />,
-  },
-  //A partir de acá, todos estas direcciones tienen que estar protegidas
-  {
-    path: "/",
-    element: <Protector />,
-    children: [
-      {
-        path: "vistaEntrada",
-        element: <Proyecto />,
-      },
-      {
-        path: "vehiculos",
-        element: <VehiculosElectricos />,
-      },
     ],
   },
 ]);

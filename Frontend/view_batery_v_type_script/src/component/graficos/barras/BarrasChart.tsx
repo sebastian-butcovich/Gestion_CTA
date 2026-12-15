@@ -13,7 +13,7 @@ import MiTooltip from "@/component/graficos/tooltip/MiTooltip"
 import "./barrasChart.scss"
 //Recibe una lista de estos elementos 
 interface BarCharProps {
-    datos: DescargaCarga[]
+    datos: any[]
 }
 export default function BarChartComponente(props: BarCharProps) {
     function formatearFechaX(fecha: string) {
