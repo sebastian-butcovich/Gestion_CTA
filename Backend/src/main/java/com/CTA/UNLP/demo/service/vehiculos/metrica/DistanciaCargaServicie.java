@@ -25,8 +25,8 @@ public class DistanciaCargaServicie {
         distanciaCargaRepository.save(dc);
         return ResponseEntity.ok("Se agrego un nuevo dc");
     }
-    public ResponseEntity<List<DistanciaCarga>> listarDistanciaCarga() {
-        List<DistanciaCarga> distanciasCargas = distanciaCargaRepository.findAll();
+    public ResponseEntity<List<DistanciaCarga>> listarDistanciaCarga(Long idBateria) {
+        List<DistanciaCarga> distanciasCargas = distanciaCargaRepository.obtenerDistanciaCargaPorIdBateriaLimitado(idBateria,100);
         if(distanciasCargas.isEmpty()){
             return ResponseEntity.ok(null);
         }

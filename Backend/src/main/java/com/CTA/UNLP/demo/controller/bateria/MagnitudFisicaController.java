@@ -9,15 +9,24 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.concurrent.locks.ReentrantLock;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/magnitud")
 public class MagnitudFisicaController {
     private final MagnitudFisicaService magnitudFisicaService;
+    private final ReentrantLock uriLock = new ReentrantLock(true);
     @PostMapping
     public Long agregarMagnitudFisica(@RequestBody List<MagnitudFisicaRequest> mfr){
-        return magnitudFisicaService.agregarMagnitudFisica(mfr);
+        //En teoría esto me serviria para que las peticiones de telemetría sean atendidas en orden.
+        uriLock.lock();
+        try{
+            return magnitudFisicaService.agregarMagnitudFisica(mfr);
+        }finally{
+            uriLock.unlock();
+        }
+
     }
     @GetMapping
     public ResponseEntity<ListMagnitudFisicas> obtenerMagnitudes(@RequestParam("idBateria") Long idBateria){

@@ -3,7 +3,7 @@ import "./telemetria.scss"
 import { LineChartMio } from "../../../../../component/graficos/LineChartMio"
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
-import type { Filtro } from "@/interfaces/Bateria";
+import type { FiltroInterface } from "@/interfaces/Bateria";
 import { obtenerVehiculo } from "@/util/peticiones/peticionesVehiculos";
 import { formatearDatos, formatearParaGraficar } from "@/util/formatearDatos";
 import { obtenerMagnitudes, obtenerMagnitudesFiltradas } from "@/util/peticiones/peticionesMagnitud";
@@ -23,7 +23,7 @@ export function Telemetria() {
   const [nombreVehiculo, setNombreVehiculo] = useState<string>("NOMBRE NO DISPONIBLE")
   const [filtroActivo, setFiltroActivo] = useState<boolean>(false);
   const [ejes, setEjes] = useState<boolean>(false);
-  const [filtro, setFiltro] = useState<Filtro>({
+  const [filtro, setFiltro] = useState<FiltroInterface>({
     minutos: 0.0,
     hInicio: 0.0,
     hFin: 0.0,

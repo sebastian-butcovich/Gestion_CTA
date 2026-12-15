@@ -10,7 +10,7 @@ export interface DescargaCarga {
     diferenciaCarga:number
     bateriaId:number
 }
-export interface Filtro {
+export interface FiltroInterface {
     minutos: number
     hInicio: number;
     hFin: number;
