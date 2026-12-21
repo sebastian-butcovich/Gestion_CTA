@@ -5,7 +5,6 @@ export default function MiTooltip({
     label
 }:TooltipProps<number,string>){
     if(!active || !payload || payload.length === 0) return null;
-    console.log(payload)
     const colores: Record<string, string> = {
     carga: "#3b82f6",
     descarga: "#22c55e",
@@ -71,7 +70,7 @@ export default function MiTooltip({
                             fontWeight: 700
                         }}
                     >
-                        {entry.value}
+                        {entry.value?.toFixed(2)}
                     </span>
                 </div>
             ))}

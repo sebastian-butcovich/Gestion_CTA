@@ -8,7 +8,7 @@ import {
     Legend,
     ResponsiveContainer
 } from 'recharts'
-import type { DescargaCarga } from '../../../interfaces/Bateria'
+import type { DescargaCarga } from '../../../interfaces/bateria'
 import MiTooltip from "@/component/graficos/tooltip/MiTooltip"
 import "./barrasChart.scss"
 //Recibe una lista de estos elementos 
@@ -19,7 +19,6 @@ export default function BarChartComponente(props: BarCharProps) {
     function formatearFechaX(fecha: string) {
         if (!fecha) return '';
         const partes = fecha.split(' ');
-        console.log("partes", partes)
         return partes.length > 1 ? partes[0].substring(0, 12) : fecha;
     }
     return (

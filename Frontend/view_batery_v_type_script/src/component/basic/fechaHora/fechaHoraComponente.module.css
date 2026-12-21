@@ -1,0 +1,64 @@
+.tarjetaResumen{
+    display:inline-flex;
+    flex-direction:column;
+    gap:0.45rem;
+    background-color:#020617;
+    border:1px solid #1e293b;
+    border-left:3px solid #10b981;
+    border-radius:0.625rem;
+    padding:0.7rem 1rem;
+    box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    min-width:250px;
+}
+.filaFecha{
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    gap:1.25rem;
+    font-size:0.8rem;
+}
+.etiquetaResumen{
+    margin:0;
+    color:#94a3b8;
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:0.4rem;
+}
+.puntoInicio,
+.puntoFin{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    display:inline-block;
+}
+.puntoInicio{
+    background-color:#10b981;
+}
+.puntoFin{
+    background-color:#06b6d4;
+}
+.contendorFecha{
+    display:flex;
+    align-items:center;
+    font-variant-numeric:tabular-nums;
+}
+.digitoFecha{
+    color:#f8fafc;
+    font-weight:600;
+    letter-spacing:0.02em;
+}
+.separador{
+    color:#64748b;
+    margin:0 1px;
+}
+.digitoSpace{
+    color:#475569;
+    margin:0 0.35rem;
+    font-weight:700;
+}
+.sinFiltro{
+    color:#64748b;
+    font-style:italic;
+    font-weight:400;
+}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import type { FiltroInterface } from './../../interfaces/Bateria'
+import type { FiltroInterface } from '../../interfaces/bateria'
 import styles from './filtro.module.css'
 type FiltroProps = {
     filtro: FiltroInterface;

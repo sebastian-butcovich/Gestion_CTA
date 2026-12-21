@@ -76,6 +76,7 @@ public class MagnitudFisicaService {
     }
 public ResponseEntity<ListMagnitudFisicas> obtenerMagnitudes(Long idBateria){
     Optional<Bateria> b = bateriaRepository.findById(idBateria);
+    Long inicio = System.currentTimeMillis();
     if(b.isEmpty()){
         return ResponseEntity.badRequest().body(new ListMagnitudFisicas(null,"No existe un id de bateria" + idBateria));
     }
@@ -85,6 +86,7 @@ public ResponseEntity<ListMagnitudFisicas> obtenerMagnitudes(Long idBateria){
         if(magnitudesFisicas.isEmpty()){
             return ResponseEntity.ok(new ListMagnitudFisicas(new ArrayList<MagnitudFisicaResponse>(),"No hay magnitudes asociadas a esta id de bateria"+idBateria));
         }
+        System.out.println(System.currentTimeMillis()-inicio);
         return ReducirLista(idBateria,magnitudesFisicas);
 }
 private ResponseEntity<ListMagnitudFisicas> formatearDatos(List<MagnitudFisica> magnitudesFisicas, Long idBateria) {
@@ -100,6 +102,7 @@ private ResponseEntity<ListMagnitudFisicas> formatearDatos(List<MagnitudFisica> 
         List<MagnitudFisica> datos;
         LocalDateTime fechaInicio;
         LocalDateTime fechaFin;
+       Long inicio =  System.currentTimeMillis();
         switch (filtro.tipo()){
             case "1h":{
                 fechaInicio =  LocalDateTime.now().minusHours(1);
@@ -141,6 +144,8 @@ private ResponseEntity<ListMagnitudFisicas> formatearDatos(List<MagnitudFisica> 
         if(filtro.tipo().isEmpty()) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
+        Long fin = System.currentTimeMillis();
+        System.out.println(fin-inicio);
         return ReducirLista(idBateria, datos);
     }
 

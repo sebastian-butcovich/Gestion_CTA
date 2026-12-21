@@ -1,6 +1,7 @@
 package com.CTA.UNLP.demo.service.vehiculos.bateria;
 
 import com.CTA.UNLP.demo.fileRequest.request.CargaDescargaIn;
+import com.CTA.UNLP.demo.fileRequest.request.FiltroRequest;
 import com.CTA.UNLP.demo.fileRequest.response.bateria.RespuestaGenerica;
 import com.CTA.UNLP.demo.modelo.bateria.Bateria;
 import com.CTA.UNLP.demo.modelo.bateria.CargaDescarga;
@@ -13,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -76,5 +78,17 @@ public class CargaDescargaService {
                     cd.getBateria().getId()));
         }
         return ResponseEntity.ok(cargaDescargasIn);
+    }
+    public ResponseEntity<?> obtenerCargasDescargasFiltradas(Long idBateria, FiltroRequest f){
+        if(idBateria == null || idBateria <=0L){
+            return ResponseEntity.status(402).body("No existe un vehículo con ese identificador");
+        }
+        if(f.ValidarFiltro()){
+            return ResponseEntity.status(402).body("Filtro invalido, todos los valores deben ser mayores que cero, y la fecha inicial campo a campo tiene que ser menor o igual que la fecha mayor");
+        }
+        Date fechaInicio = f.getFechaInicio();
+        Date fechaFin = f.getFechaFin();
+        List<CargaDescarga> datosFiltrados = cargaDescargaRepository.obtenerCargaDescargasFiltradasLimitadas(idBateria,100,fechaInicio,fechaFin);
+        return ResponseEntity.status(200).body(datosFiltrados);
     }
 }

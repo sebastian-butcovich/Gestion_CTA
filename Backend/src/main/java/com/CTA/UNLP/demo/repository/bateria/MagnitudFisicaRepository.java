@@ -17,14 +17,14 @@ public interface MagnitudFisicaRepository extends JpaRepository<MagnitudFisica,L
     public List<MagnitudFisica> findByFecha(@Param("id")Long id, @Param("fecha1") LocalDateTime fecha1, @Param("fecha2")LocalDateTime fecha2);
     @Query(value = "SELECT * FROM magnitud_fisica m " +
             "WHERE m.bateria_id = :id " +
+            "AND m.es_muestra = 1 " +
             "AND m.fecha BETWEEN :fecha1 AND :fecha2 " +
-            "AND EXTRACT(MINUTE FROM m.fecha) % 20 = 0 " +
-            "AND EXTRACT(SECOND FROM m.fecha) < 5",
+            "ORDER BY m.fecha ASC",
             nativeQuery = true)
     List<MagnitudFisica> findByFechaReducido(
-            @Param("id")Long id,
-            @Param("fecha1")LocalDateTime fecha1,
-            @Param("fecha2")LocalDateTime fecha2
+            @Param("id") Long id,
+            @Param("fecha1") LocalDateTime fecha1,
+            @Param("fecha2") LocalDateTime fecha2
     );
 
 }

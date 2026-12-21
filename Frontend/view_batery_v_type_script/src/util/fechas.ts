@@ -1,4 +1,4 @@
-import type {Filtro} from '../interfaces/Bateria'
+import type {Filtro} from '../interfaces/bateria'
 export function CalcularFechas(filtro:Filtro){
     const fechaHora = new Date();
     switch(filtro.tipo){

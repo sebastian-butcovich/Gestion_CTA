@@ -3,13 +3,14 @@ import "./telemetria.scss"
 import { LineChartMio } from "../../../../../component/graficos/LineChartMio"
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
-import type { FiltroInterface } from "@/interfaces/Bateria";
+import type { FiltroInterface } from "@/interfaces/bateria";
 import { obtenerVehiculo } from "@/util/peticiones/peticionesVehiculos";
 import { formatearDatos, formatearParaGraficar } from "@/util/formatearDatos";
 import { obtenerMagnitudes, obtenerMagnitudesFiltradas } from "@/util/peticiones/peticionesMagnitud";
 import Swal from "sweetalert2";
 import { Switch } from "@/component/switch/Switch";
-import { CalcularFechas, determinarNumeroDeDias } from '@/util/fechas'
+import { CalcularFechas } from '@/util/fechas'
+import styles from './telemetria.module.css'
 import { FechaHoraComponente } from "@/component/basic/fechaHora/FechaHoraComponete";
 export function Telemetria() {
   const location = useLocation()
@@ -441,46 +442,51 @@ export function Telemetria() {
           </div>
 
           {timeRange === "Personalizado" && (
-            <div className="flex flex-wrap mt-5 items-center gap-4 bg-slate-900 p-4 rounded-lg border border-slate-800 text-xs text-white animation-fadeIn">
+            <div className={styles.panelFiltro}>
 
               {/* Contenedor Desde */}
-              <div className="flex items-center gap-2">
-                <span className="text-slate-400 font-medium">Desde:</span>
-                <input
+              <div className={styles.grupoFecha}>
+                <span className={styles.etiqueta}>Desde:</span>
+                <div className={styles.campoCombinado}>
+                  <input
                   type="date"
                   value={fechaInicio}
                   onChange={(e) => setFechaInicio(e.target.value)}
-                  className="bg-slate-950 border border-slate-800 rounded px-2 py-1 text-white focus:outline-none focus:border-emerald-500"
+                  className={styles.inputFecha}
                 />
                 <input
                   type="time"
                   value={horaInicio}
                   onChange={(e) => setHoraInicio(e.target.value)}
-                  className="bg-slate-950 border border-slate-800 rounded px-2 py-1 text-white focus:outline-none focus:border-emerald-500"
+                  className={styles.inputHora}
                 />
+                </div>
               </div>
 
               {/* Contenedor Hasta */}
-              <div className="flex items-center gap-2">
-                <span className="text-slate-400 font-medium">Hasta:</span>
-                <input
-                  type="date"
-                  value={fechaFin}
-                  min={fechaInicio} // Restringe nativamente fechas anteriores al inicio
-                  onChange={(e) => setFechaFin(e.target.value)}
-                  className="bg-slate-950 border border-slate-800 rounded px-2 py-1 text-white focus:outline-none focus:border-emerald-500"
-                />
-                <input
-                  type="time"
-                  value={horaFin}
-                  onChange={(e) => setHoraFin(e.target.value)}
-                  className="bg-slate-950 border border-slate-800 rounded px-2 py-1 text-white focus:outline-none focus:border-emerald-500"
-                />
+              <div className={styles.grupoFecha}>
+                <span className={styles.etiqueta}>Hasta:</span>
+                <div className={styles.campoCombinado}>
+
+                  <input
+                    type="date"
+                    value={fechaFin}
+                    min={fechaInicio} // Restringe nativamente fechas anteriores al inicio
+                    onChange={(e) => setFechaFin(e.target.value)}
+                    className={styles.inputFecha}
+                  />
+                  <input
+                    type="time"
+                    value={horaFin}
+                    onChange={(e) => setHoraFin(e.target.value)}
+                    className={styles.inputHora}
+                  />
+                </div>
               </div>
 
               {/* Botón para aplicar el filtro de telemetría */}
               <button
-                className="ml-auto bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold px-4 py-1.5 rounded transition-colors shadow-md shadow-emerald-500/10"
+                className={styles.botonAplicarFiltro}
                 onClick={() => aplicarFiltroPersonalizado()}>
                 Aplicar Filtro
               </button>
