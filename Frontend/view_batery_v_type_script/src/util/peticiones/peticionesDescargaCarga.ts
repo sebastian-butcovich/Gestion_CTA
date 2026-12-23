@@ -1,6 +1,6 @@
 import axios from 'axios'
 import {URL} from '../../configuraciones'
-import type {DescargaCarga} from '../../interfaces/Bateria'
+import type {DescargaCarga} from '../../interfaces/bateria'
 export async function obtenerDescargasCargas(id:number){
     const url = `${URL}cargaDescarga`
     const response = await axios.get<DescargaCarga[]>(url,{params:{"idBateria":id}})

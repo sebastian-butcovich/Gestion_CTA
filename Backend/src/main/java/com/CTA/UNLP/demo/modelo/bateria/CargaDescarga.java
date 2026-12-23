@@ -22,7 +22,7 @@ public class CargaDescarga {
     private Date fechaInicioCarga;
     private Date fechaFinCarga;
     private Double carga;
-    private Double diferenciaDesarga;
+    private Double diferenciaDescarga;
     private Double diferenciaCarga;
     @ManyToOne(fetch = FetchType.LAZY)
     private Bateria bateria;

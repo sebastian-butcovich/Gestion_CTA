@@ -1,6 +1,6 @@
 import axios from "axios";
 import { URL } from "@/configuraciones";
-import type {Filtro} from '@/interfaces/Bateria'
+import type {FiltroInterface} from '@/interfaces/bateria'
 export async function obtenerMagnitudes(id: number) {
     try {
         const url = `${URL}magnitud`
@@ -12,7 +12,7 @@ export async function obtenerMagnitudes(id: number) {
         throw error;
     }
 }
-export async function obtenerMagnitudesFiltradas(id: number, f: Filtro) {
+export async function obtenerMagnitudesFiltradas(id: number, f: FiltroInterface) {
     try {
         console.log("Llega filtro a la función obtenerMagnitudesFiltradas", f)
         const url = `${URL}magnitud/${id}`
