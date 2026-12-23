@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import type { FiltroInterface } from '../../interfaces/bateria'
 import styles from './filtro.module.css'
 type FiltroProps = {
     filtro: FiltroInterface;
     setFiltro: React.Dispatch<React.SetStateAction<FiltroInterface>>;
     aplicarFiltro: (nuevoFiltro: FiltroInterface) => void;
+    setEstoyFiltrando:Dispatch<SetStateAction<boolean>>;
 }
 
-function Filtro({ filtro, setFiltro, aplicarFiltro }: FiltroProps) {
+function Filtro({ filtro, setFiltro, aplicarFiltro,setEstoyFiltrando }: FiltroProps) {
     const obtenerISO = (): string => {
         const hoy = new Date();
         const anio = hoy.getFullYear();
@@ -16,7 +17,7 @@ function Filtro({ filtro, setFiltro, aplicarFiltro }: FiltroProps) {
         return `${anio}-${mes}-${dia}`;
     }
     const desplazarDias = (fechaISO: string, dias: number): string => {
-        const [anio, dia, mes] = fechaISO.split('-').map(Number);
+        const [anio, mes, dia] = fechaISO.split('-').map(Number);
         const fecha = new Date(anio, mes - 1, dia);
         fecha.setDate(fecha.getDate() + dias);
 
@@ -46,14 +47,15 @@ function Filtro({ filtro, setFiltro, aplicarFiltro }: FiltroProps) {
             tipo: "Personalizado"
         };
         setFiltro(nuevoFiltro);
+        setEstoyFiltrando(true);
         aplicarFiltro(nuevoFiltro);
     };
     const desplazarFecha = (dias: number) => {
-        if (!fechaInicio || fechaFin) return;
+        if (!fechaInicio || !fechaFin) return;
 
         const nuevaInicio = desplazarDias(fechaInicio, dias);
         const nuevaFin = desplazarDias(fechaFin, dias);
-
+        console.log("Como cambian las fechas",nuevaInicio , nuevaFin)
         setFechaInicio(nuevaInicio);
         setFechaFin(nuevaFin);
         actualizarYBuscar(nuevaInicio, nuevaFin);
@@ -76,12 +78,9 @@ function Filtro({ filtro, setFiltro, aplicarFiltro }: FiltroProps) {
             tipo: ""
         }
         setFiltro(filtroVacio);
+        setEstoyFiltrando(false);
         aplicarFiltro(filtroVacio);
     }
-    // useEffect(()=>{
-    //     setFecha1('');
-    //     setFecha2('')
-    // },[])
     return <div
         className={styles.contenedor}>
         <button

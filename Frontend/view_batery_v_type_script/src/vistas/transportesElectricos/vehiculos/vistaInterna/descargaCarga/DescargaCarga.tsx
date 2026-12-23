@@ -14,6 +14,7 @@ export function DescargaCarga(){
     const [descargasCargas,setDescargasCargas] = useState<DescargaCarga[]>([])
     const [id, setId] = useState(-1);
     const location = useLocation()
+    const [estoyFiltrando,setEstoyFiltrando] = useState<boolean>(false)
     const [filtro,setFiltro] = useState<FiltroInterface>({
         minutos:0,
         hFin:0,
@@ -42,7 +43,7 @@ export function DescargaCarga(){
                 });
                 return;
             }
-             console.log("que tiene response",response.data)
+            console.log("que tiene response",response.data)
             setDescargasCargas(response.data)
         }catch(error){
             console.log("que tiene filtro",filtro)
@@ -50,12 +51,17 @@ export function DescargaCarga(){
 
     }
     useEffect(()=>{
-       obtenerDatos();
-    },[])
+    if(estoyFiltrando){
+        aplicarFiltro(filtro)
+    }else{
+        obtenerDatos()
+    }
+    },[estoyFiltrando])
     return (
     <div className="contenedor-descarga-cargas">
         <h1 className="titulo-descargas-cargas">Cliclos de Cargas - Descargas</h1>
-        <Filtro filtro={filtro} aplicarFiltro={aplicarFiltro} setFiltro={setFiltro}/>
+        <Filtro filtro={filtro} aplicarFiltro={aplicarFiltro} setFiltro={setFiltro} 
+        setEstoyFiltrando={setEstoyFiltrando}/>
         <BarChartComponente datos={descargasCargas.length !=0? descargasCargas:[]}/>
     </div>)
 }
