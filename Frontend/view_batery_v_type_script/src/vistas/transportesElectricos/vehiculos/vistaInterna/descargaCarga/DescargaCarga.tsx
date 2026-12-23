@@ -42,6 +42,9 @@ export function DescargaCarga(){
                 return;
             }
             console.log("que tiene response",response.data)
+            response.data.map((descargaCarga)=>{
+                descargaCarga.fechaEntrada = descargaCarga.fechaEntrada.split('T')[0];
+            })
             setDescargasCargas(response.data)
         }catch(error){
             console.log("que tiene filtro",filtro)
