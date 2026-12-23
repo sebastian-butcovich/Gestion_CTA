@@ -1,4 +1,4 @@
-import React, { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import React, { useState, type Dispatch, type SetStateAction } from "react";
 import type { FiltroInterface } from '../../interfaces/bateria'
 import styles from './filtro.module.css'
 type FiltroProps = {

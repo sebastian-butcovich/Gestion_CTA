@@ -1,4 +1,4 @@
-import react, { useState, useEffect } from 'react'
+import  {  useEffect } from 'react'
 import { type FiltroInterface } from '@/interfaces/bateria'
 import styles from './fechaHoraComponente.module.css'
 interface Props {

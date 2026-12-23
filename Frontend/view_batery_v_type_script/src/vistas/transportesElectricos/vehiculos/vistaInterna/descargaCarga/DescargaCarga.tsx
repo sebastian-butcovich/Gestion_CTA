@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import BarChartComponente from '../../../../../component/graficos/barras/BarrasChart'
@@ -8,7 +7,6 @@ import Filtro from '../../../../../component/filtro/Filtro'
 import { type FiltroInterface } from "../../../../../interfaces/bateria";
 import "./descargaCarga.scss"
 import {api} from './../../../../../util/peticiones/axiosClient'
-import axios from 'axios'
 import Swal from "sweetalert2";
 export function DescargaCarga(){
     const [descargasCargas,setDescargasCargas] = useState<DescargaCarga[]>([])
