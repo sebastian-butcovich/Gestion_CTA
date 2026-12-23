@@ -40,7 +40,7 @@ public class CargaDescargaService {
             cargaDescarga.setFechaFinDescarga(cd.finDescarga());
             cargaDescarga.setDescarga(cd.descarga());
             cargaDescarga.setDiferenciaCarga(cd.diferenciaCarga());
-            cargaDescarga.setDiferenciaDesarga(cd.diferenciaDescarga());
+            cargaDescarga.setDiferenciaDescarga(cd.diferenciaDescarga());
             cargaDescarga.setBateria(bateria);
             cargaDescargaRepository.save(cargaDescarga);
             return ResponseEntity.status(HttpStatus.CREATED).body(new RespuestaGenerica(cargaDescarga.getId().intValue(),"Carga descarga agregada"));
@@ -73,7 +73,7 @@ public class CargaDescargaService {
                     cd.getFechaInicioCarga(),
                     cd.getFechaFinCarga(),
                     cd.getCarga(),
-                    cd.getDiferenciaDesarga(),
+                    cd.getDiferenciaDescarga(),
                     cd.getDiferenciaCarga(),
                     cd.getBateria().getId()));
         }
